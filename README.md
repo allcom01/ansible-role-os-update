@@ -1,4 +1,6 @@
 # Ansible Role: `os_update`
+allcom01
+![Ansible Lint](https://github.com/allcom01/ansible-role-os-update/actions/workflows/lint.yml/badge.svg)
 
 An Ansible role to perform automated operating system updates across **Debian/Ubuntu**, **Red Hat Enterprise Linux (RHEL, AlmaLinux, Rocky, Fedora)**, and **SUSE (SLES, openSUSE)** systems. It automatically detects affected services and restarts them—or triggers a controlled system reboot if required (e.g., after kernel updates).
 
