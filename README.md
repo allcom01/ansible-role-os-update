@@ -6,10 +6,11 @@ An Ansible role to perform automated operating system updates across **Debian/Ub
 
 ## Features
 
-- **Multi-OS Support:** Automatically selects the appropriate package manager (`apt`, `dnf`, `zypper`).
-- **Smart Service Restarts:** Uses `needrestart` (Debian/Ubuntu), `needs-restarting` (RHEL), and `zypper ps` (SUSE) to restart only services affected by updated libraries.
+- **Multi-OS & Appliance Support:** Automatically selects the appropriate package manager and update routine for Debian/Ubuntu (`apt`), RHEL (`dnf`), SUSE (`zypper`), and Grommunio (`grommunio.yml`).
+- **Smart Service Restarts:** Uses `needrestart` (Debian/Ubuntu), `needs-restarting` (RHEL), and `zypper ps` (SUSE/Grommunio) to restart only services affected by updated libraries.
 - **Controlled Reboots:** Detects reboot requirements and reboots hosts safely if permitted.
 - **Granular Control:** Allows disabling automatic reboots per host or group via inventory variables, and excluding critical services (e.g., databases, container engines) from automatic restarts.
+
 
 ## Requirements
 
