@@ -38,4 +38,3 @@
   when:
     - reboot_check.rc == 1
     - os_update_allow_reboot | bool
-
