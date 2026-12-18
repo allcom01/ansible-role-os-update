@@ -1,0 +1,39 @@
+---
+- name: Pakete über Zypper aktualisieren
+  community.general.zypper:
+    name: "*"
+    state: latest
+    update_cache: true
+
+- name: Betroffene Systemd-Dienste ermitteln (zypper ps)
+  ansible.builtin.shell: |
+    set -o pipefail
+    zypper ps -s | awk 'NR>4 {print $1}' | grep '\.service$' | sort -u
+  args:
+    executable: /bin/bash
+  register: suse_services_to_restart
+  changed_when: false
+  failed_when: false
+
+- name: Betroffene Dienste neu starten
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: restarted
+  loop: "{{ suse_services_to_restart.stdout_lines }}"
+  when:
+    - suse_services_to_restart.stdout_lines | length > 0
+    - (item | regex_replace('\.service$', '')) not in os_update_exclude_services
+
+- name: Prüfen, ob ein Reboot nötig ist (zypper needs-rebooting)
+  ansible.builtin.command: zypper needs-rebooting
+  register: suse_reboot_check
+  changed_when: false
+  failed_when: false
+
+- name: System neu starten, falls erforderlich (Exit-Code 102 = Reboot nötig)
+  ansible.builtin.reboot:
+    msg: "Reboot initiiert durch Ansible OS-Update"
+    reboot_timeout: "{{ os_update_reboot_timeout }}"
+  when:
+    - suse_reboot_check.rc == 102
+    - os_update_allow_reboot | bool

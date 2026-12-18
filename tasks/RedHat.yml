@@ -1,0 +1,41 @@
+---
+- name: Alle Pakete über DNF aktualisieren
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+    update_cache: true
+
+- name: Sicherstellen, dass dnf-utils installiert sind
+  ansible.builtin.dnf:
+    name: dnf-utils
+    state: present
+
+- name: Prüfen, welche Dienste neu gestartet werden müssen
+  ansible.builtin.command: needs-restarting -s
+  register: services_to_restart
+  changed_when: false
+  failed_when: false
+
+- name: Betroffene Dienste neu starten
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: restarted
+  loop: "{{ services_to_restart.stdout_lines }}"
+  when:
+    - services_to_restart.stdout_lines | length > 0
+    - item not in os_update_exclude_services
+
+- name: Prüfen, ob ein System-Reboot erforderlich ist (Exit-Code 1 = Reboot nötig)
+  ansible.builtin.command: needs-restarting -r
+  register: reboot_check
+  changed_when: false
+  failed_when: false
+
+- name: System neu starten, falls erforderlich
+  ansible.builtin.reboot:
+    msg: "Reboot initiiert durch Ansible OS-Update"
+    reboot_timeout: "{{ os_update_reboot_timeout }}"
+  when:
+    - reboot_check.rc == 1
+    - os_update_allow_reboot | bool
+

@@ -1,0 +1,42 @@
+---
+galaxy_info:
+  role_name: os_update
+  author: allcom01
+  description: Automated OS updates, smart service restarts, and controlled reboots for Debian, RHEL, and SUSE.
+  license: MIT
+  min_ansible_version: "2.14"
+
+  platforms:
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+        - "10"
+    - name: SLES
+      versions:
+        - "15"
+    - name: opensuse
+      versions:
+        - all
+
+  galaxy_tags:
+    - system
+    - update
+    - patching
+    - debian
+    - rhel
+    - suse
+    - reboot
+
+dependencies: []
+
+collections:
+  - community.general

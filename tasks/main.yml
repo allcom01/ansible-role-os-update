@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: System-Facts sammeln, falls noch nicht vorhanden
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+  when: ansible_os_family is not defined
+
+- name: Lade OS-spezifische Update-Tasks
+  ansible.builtin.include_tasks: "{{ ansible_os_family }}.yml"
+# tasks file for os_update

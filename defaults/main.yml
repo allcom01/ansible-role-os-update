@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+os_update_allow_reboot: true
+os_update_reboot_timeout: 600
+# Dienste, die NIEMALS automatisch neu gestartet werden sollen (z.B. Datenbanken)
+os_update_exclude_services:
+  - postgresql
+  - mysql
+  - mariadb
+  - docker
+# defaults file for os_update
