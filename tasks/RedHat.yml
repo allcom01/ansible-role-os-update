@@ -1,5 +1,5 @@
 ---
-- name: Alle Pakete über DNF aktualisieren
+- name: Alle Pakete über DNF aktualisieren # noqa: package-latest
   ansible.builtin.dnf:
     name: "*"
     state: latest

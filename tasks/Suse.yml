@@ -1,5 +1,5 @@
 ---
-- name: Pakete über Zypper aktualisieren
+- name: Pakete über Zypper aktualisieren # noqa: package-latest
   community.general.zypper:
     name: "*"
     state: latest
