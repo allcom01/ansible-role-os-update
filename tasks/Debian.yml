@@ -14,7 +14,9 @@
     state: present
 
 - name: Betroffene Dienste über needrestart automatisch neu starten
-  ansible.builtin.command: needrestart -r a
+  ansible.builtin.command: needrestart -r a -b
+  environment:
+    LC_ALL: C
   register: needrestart_output
   changed_when: "'Restarting services' in needrestart_output.stdout"
 
